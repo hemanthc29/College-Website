@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admissions & Courses | Apex University</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="View admission processes, courses, fees, and eligibility criteria at Apex University. Apply online or download the prospectus.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Accordion Style */
+    .accordion-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    
+    .accordion-header {
+      padding: 1.2rem 1.5rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: var(--bg-tertiary);
+      transition: background var(--transition-fast);
+    }
+    
+    .accordion-header:hover {
+      background: var(--border);
+    }
+    
+    .accordion-content {
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    
+    .accordion-item.active .accordion-content {
+      padding: 1.5rem;
+      max-height: 500px;
+      border-top: 1px solid var(--border);
+    }
+    
+    .accordion-item.active .accordion-header i {
+      transform: rotate(180deg);
+    }
+    
+    .accordion-header i {
+      transition: transform 0.3s ease;
+    }
+
+    /* Courses Table styling */
+    .courses-table-container {
+      overflow-x: auto;
+      margin-top: 2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .courses-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      background: var(--bg-secondary);
+      font-size: 0.95rem;
+    }
+
+    .courses-table th {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      font-weight: 600;
+      padding: 1rem 1.2rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .courses-table td {
+      padding: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .courses-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Form Card */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media(max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="dark-mode">
+
+  <!-- Loading Screen -->
+  <div id="preloader">
+    <div class="loader-spinner">
+      <div class="loader-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    </div>
+    <div class="loader-text">APEX UNIVERSITY</div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header>
+    <nav class="navbar" id="main-navbar">
+      <div class="container nav-container">
+        <a href="../index.html" class="logo-wrapper">
+          <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="logo-text">
+            <span class="logo-name">Apex University</span>
+            <span class="logo-motto">Aspire. Achieve. Lead.</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="departments.html" class="nav-link dropdown-trigger">Departments <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-item"><a href="departments.html">Computer Science</a></li>
+              <li class="dropdown-item"><a href="departments.html">Information Technology</a></li>
+              <li class="dropdown-item"><a href="departments.html">Electronics & Comm.</a></li>
+              <li class="dropdown-item"><a href="departments.html">Mechanical & Civil</a></li>
+              <li class="dropdown-item"><a href="departments.html">Management (MBA)</a></li>
+              <li class="dropdown-item"><a href="departments.html">Applications (MCA)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item active"><a href="admissions.html#courses" class="nav-link">Courses</a></li>
+          <li class="nav-item active"><a href="admissions.html" class="nav-link">Admissions</a></li>
+          <li class="nav-item"><a href="placements.html" class="nav-link">Placements</a></li>
+          <li class="nav-item"><a href="faculty.html" class="nav-link">Faculty</a></li>
+          <li class="nav-item"><a href="events.html" class="nav-link">Events</a></li>
+          <li class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header Sub-banner -->
+  <section class="section-padding" style="background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat; padding: 7rem 0 4rem 0; color: white; text-align: center;">
+    <div class="container">
+      <h1 style="font-family: var(--font-serif); font-size: 3rem; margin-bottom: 0.5rem; font-weight:700;">Admissions & Courses</h1>
+      <p style="color: var(--text-muted); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">Join Our Legacy of Excellence</p>
+    </div>
+  </section>
+
+  <!-- Courses Offered Section -->
+  <section class="section-padding reveal fade-in" id="courses">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Courses Offered</h2>
+        <p class="section-subtitle">We offer premium undergraduate and postgraduate programs built on outcome-based education modules.</p>
+      </div>
+
+      <!-- Undergraduate Programs -->
+      <h3 style="font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; margin-top: 2rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem;"><i class="fa-solid fa-user-graduate" style="color:var(--primary); margin-right: 0.5rem;"></i> Undergraduate Programs</h3>
+      <div class="courses-table-container">
+        <table class="courses-table">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Duration</th>
+              <th>Eligibility</th>
+              <th>Annual Intake</th>
+              <th>Overview</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>B.Tech</strong> (CSE, IT, AI, ECE, EEE, Mech, Civil)</td>
+              <td>4 Years (8 Semesters)</td>
+              <td>10+2 with Physics, Chemistry & Math (Min 50% marks)</td>
+              <td>720 Seats</td>
+              <td>Core engineering curricula merged with practical research projects.</td>
+            </tr>
+            <tr>
+              <td><strong>BBA</strong> (General & Business Analytics)</td>
+              <td>3 Years (6 Semesters)</td>
+              <td>10+2 in any stream from recognized board (Min 45% marks)</td>
+              <td>120 Seats</td>
+              <td>Fundamentals of finance, management, operations, and ethics.</td>
+            </tr>
+            <tr>
+              <td><strong>BCA</strong> (Cloud Computing & Mobile Dev)</td>
+              <td>3 Years (6 Semesters)</td>
+              <td>10+2 with Mathematics/Computer Science background (Min 45% marks)</td>
+              <td>180 Seats</td>
+              <td>Hands-on training in application design, APIs, and databases.</td>
+            </tr>
+            <tr>
+              <td><strong>B.Com</strong> (Honors)</td>
+              <td>3 Years (6 Semesters)</td>
+              <td>10+2 with Commerce / Mathematics background (Min 45% marks)</td>
+              <td>120 Seats</td>
+              <td>Focuses on financial accounting, commercial law, audit, and taxations.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Postgraduate Programs -->
+      <h3 style="font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; margin-top: 3rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem;"><i class="fa-solid fa-graduation-cap" style="color:var(--primary); margin-right: 0.5rem;"></i> Postgraduate Programs</h3>
+      <div class="courses-table-container">
+        <table class="courses-table">
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Duration</th>
+              <th>Eligibility</th>
+              <th>Annual Intake</th>
+              <th>Overview</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>M.Tech</strong> (VLSI, CSE, Robotics)</td>
+              <td>2 Years (4 Semesters)</td>
+              <td>B.E / B.Tech in relevant specialization with valid GATE score</td>
+              <td>90 Seats</td>
+              <td>Advanced technological development, research papers writing, and thesis projects.</td>
+            </tr>
+            <tr>
+              <td><strong>MBA</strong> (Finance, HR, Marketing)</td>
+              <td>2 Years (4 Semesters)</td>
+              <td>Graduation in any discipline with valid CAT/MAT/KMAT score (Min 50%)</td>
+              <td>240 Seats</td>
+              <td>Leadership modules, industrial mentorship, and live corporate case studies.</td>
+            </tr>
+            <tr>
+              <td><strong>MCA</strong> (Full-Stack & Cloud Computing)</td>
+              <td>2 Years (4 Semesters)</td>
+              <td>BCA/B.Sc Computer Science with Math at 10+2 or Graduation level</td>
+              <td>120 Seats</td>
+              <td>Enterprise architecture development, cloud computing, and cybersecurity.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Admissions Process Accordions -->
+  <section class="section-padding reveal fade-in" style="background: var(--bg-tertiary);">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Admission Guidelines</h2>
+        <p class="section-subtitle">Read the process, criteria, tuition fee guidelines, and scholarship structures.</p>
+      </div>
+
+      <div style="max-width: 800px; margin: 2rem auto 0 auto;">
+        
+        <!-- Accordion 1: Process -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>Admission Process</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <ol style="padding-left: 1.2rem;">
+              <li style="margin-bottom: 0.5rem;"><strong>Step 1:</strong> Complete the Online Application Form below with draft entries.</li>
+              <li style="margin-bottom: 0.5rem;"><strong>Step 2:</strong> Upload verification documents (marksheets, rank certificates).</li>
+              <li style="margin-bottom: 0.5rem;"><strong>Step 3:</strong> Appear for the university screening test / counselings rounds.</li>
+              <li><strong>Step 4:</strong> Secure seat allocation by paying initial tuition/hostel fees.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Accordion 2: Required Documents -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>Required Verification Documents</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <ul style="list-style-type: disc; padding-left: 1.2rem;">
+              <li style="margin-bottom: 0.5rem;">10th and 12th Grade Marksheets (Original & Attested Copies).</li>
+              <li style="margin-bottom: 0.5rem;">Graduation Certificates (For Postgraduate candidates).</li>
+              <li style="margin-bottom: 0.5rem;">Entrance Rank Card (JEE, GATE, CAT, etc. as applicable).</li>
+              <li style="margin-bottom: 0.5rem;">Transfer / Migration Certificate from last institution.</li>
+              <li>Passport photos (6 copies) & ID Proof (Aadhaar or Passport).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Accordion 3: Fee Structure -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>Annual Fee Structure</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <ul style="list-style-type: none;">
+              <li style="margin-bottom: 0.5rem; display:flex; justify-content:space-between; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem;">
+                <span><strong>B.Tech Programs:</strong></span>
+                <span>$2,500 / Year</span>
+              </li>
+              <li style="margin-bottom: 0.5rem; display:flex; justify-content:space-between; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem;">
+                <span><strong>BBA / BCA Programs:</strong></span>
+                <span>$1,500 / Year</span>
+              </li>
+              <li style="margin-bottom: 0.5rem; display:flex; justify-content:space-between; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem;">
+                <span><strong>MBA Program:</strong></span>
+                <span>$3,000 / Year</span>
+              </li>
+              <li style="display:flex; justify-content:space-between; padding-bottom: 0.3rem;">
+                <span><strong>MCA Program:</strong></span>
+                <span>$2,000 / Year</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Accordion 4: Scholarships -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>Scholarship Opportunities</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <p style="margin-bottom: 1rem;">We support academic excellence. The following fee concessions are eligible for students:</p>
+            <ul style="list-style-type: disc; padding-left: 1.2rem;">
+              <li style="margin-bottom: 0.5rem;"><strong>Merit Scholarship:</strong> 50% tuition fee waiver for students with >95% in 12th standard.</li>
+              <li style="margin-bottom: 0.5rem;"><strong>Sports Quota:</strong> 25% waiver for national/state level athletic medalists.</li>
+              <li><strong>Alumni Concession:</strong> 15% waiver for immediate siblings of active/past graduates.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Online Application Form Section -->
+  <section class="section-padding reveal fade-in" id="apply">
+    <div class="container">
+      <div style="max-width: 800px; margin: 0 auto;">
+        
+        <div class="card" style="padding: 3rem 2.5rem; position: relative;">
+          <h2 style="font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem;">Online Admission Portal</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.95rem;">Please fill out the form carefully. Your inputs will be auto-saved locally if you need to resume later.</p>
+          
+          <form id="admission-form">
+            <div class="form-grid">
+              
+              <!-- Name -->
+              <div class="form-group">
+                <label for="student-name">Student Full Name <span style="color:#ef4444;">*</span></label>
+                <input type="text" id="student-name" class="form-control" placeholder="Enter Full Name" required>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label for="student-email">Email Address <span style="color:#ef4444;">*</span></label>
+                <input type="email" id="student-email" class="form-control" placeholder="example@email.com" required>
+              </div>
+
+              <!-- Phone -->
+              <div class="form-group">
+                <label for="student-phone">Contact Phone Number <span style="color:#ef4444;">*</span></label>
+                <input type="tel" id="student-phone" class="form-control" placeholder="10-digit number" required>
+              </div>
+
+              <!-- Course Selection -->
+              <div class="form-group">
+                <label for="student-course">Program Applied For <span style="color:#ef4444;">*</span></label>
+                <select id="student-course" class="form-control" style="height: 47px;" required>
+                  <option value="" disabled selected>Select Program</option>
+                  <option value="B.Tech CSE">B.Tech (Computer Science)</option>
+                  <option value="B.Tech IT">B.Tech (Information Technology)</option>
+                  <option value="B.Tech AI">B.Tech (AI & Data Science)</option>
+                  <option value="B.Tech ECE">B.Tech (Electronics & Comm)</option>
+                  <option value="BBA">BBA (Business Administration)</option>
+                  <option value="BCA">BCA (Computer Applications)</option>
+                  <option value="MBA">MBA (Master of Business Admin)</option>
+                  <option value="MCA">MCA (Master of Computer App)</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 1.5rem; flex-wrap: wrap;">
+              <button type="submit" class="btn btn-primary">Submit Application</button>
+              <button class="btn btn-secondary download-brochure-btn">Download Brochure <i class="fa-solid fa-download"></i></button>
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Column 1: About -->
+        <div class="footer-about">
+          <div class="logo-wrapper" style="margin-bottom: 1.5rem;">
+            <div class="logo-icon" style="background: var(--primary);"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text">
+              <span class="logo-name">Apex University</span>
+              <span class="logo-motto" style="color: #94a3b8;">Aspire. Achieve. Lead.</span>
+            </div>
+          </div>
+          <p class="footer-about-text">Apex University is a premier educational institution providing world-class infrastructure and multidisciplinary educational offerings. Our goal is to transform students into ethical, skilled, and professional leaders.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About College</a></li>
+            <li><a href="admissions.html">Admissions 2026</a></li>
+            <li><a href="placements.html">Placement Cell</a></li>
+            <li><a href="events.html">Events & Seminars</a></li>
+            <li><a href="gallery.html">Campus Gallery</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Departments -->
+        <div>
+          <h4 class="footer-title">Departments</h4>
+          <ul class="footer-links">
+            <li><a href="departments.html">Computer Science</a></li>
+            <li><a href="departments.html">Information Technology</a></li>
+            <li><a href="departments.html">Artificial Intelligence & DS</a></li>
+            <li><a href="departments.html">Electronics & Comm.</a></li>
+            <li><a href="departments.html">Mechanical Engineering</a></li>
+            <li><a href="departments.html">Civil Engineering</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div>
+          <h4 class="footer-title">Contact Info</h4>
+          <ul class="footer-contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>102 University Road, Tech Park Sector, Bangalore, Karnataka - 560103</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 80 4930 2000<br>+91 80 4930 2001</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>admissions@apexuniv.edu<br>info@apexuniv.edu</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>Mon - Sat: 9:00 AM - 5:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 Apex University. All Rights Reserved. Built under Python-FSD.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" aria-label="Back to Top"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <script src="../script.js"></script>
+  
+  <!-- Add local accordion toggle functionality to this page specifically -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const accordionHeaders = document.querySelectorAll('.accordion-header');
+      accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+          const item = header.parentElement;
+          const isActive = item.classList.contains('active');
+          
+          // Close other items
+          document.querySelectorAll('.accordion-item').forEach(accItem => {
+            accItem.classList.remove('active');
+            accItem.querySelector('.accordion-content').style.maxHeight = null;
+          });
+
+          if (!isActive) {
+            item.classList.add('active');
+            const content = item.querySelector('.accordion-content');
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

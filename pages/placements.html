@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placements | Apex University</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Check the placement statistics of Apex University. View our recruiters, internships, highest salary packages, and career support programs.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Recruiter Marquee */
+    .marquee-wrapper {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+      display: flex;
+    }
+    
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 20s linear infinite;
+    }
+    
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--text-muted);
+      padding: 0 3.5rem;
+      gap: 0.8rem;
+    }
+    
+    .marquee-item i {
+      color: var(--primary);
+    }
+    
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Placement Card Accents */
+    .package-card {
+      text-align: center;
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .package-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+    }
+
+    .package-value {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 1rem 0;
+      font-family: var(--font-serif);
+    }
+  </style>
+</head>
+<body class="dark-mode">
+
+  <!-- Loading Screen -->
+  <div id="preloader">
+    <div class="loader-spinner">
+      <div class="loader-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    </div>
+    <div class="loader-text">APEX UNIVERSITY</div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header>
+    <nav class="navbar" id="main-navbar">
+      <div class="container nav-container">
+        <a href="../index.html" class="logo-wrapper">
+          <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="logo-text">
+            <span class="logo-name">Apex University</span>
+            <span class="logo-motto">Aspire. Achieve. Lead.</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="departments.html" class="nav-link dropdown-trigger">Departments <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-item"><a href="departments.html">Computer Science</a></li>
+              <li class="dropdown-item"><a href="departments.html">Information Technology</a></li>
+              <li class="dropdown-item"><a href="departments.html">Electronics & Comm.</a></li>
+              <li class="dropdown-item"><a href="departments.html">Mechanical & Civil</a></li>
+              <li class="dropdown-item"><a href="departments.html">Management (MBA)</a></li>
+              <li class="dropdown-item"><a href="departments.html">Applications (MCA)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="admissions.html#courses" class="nav-link">Courses</a></li>
+          <li class="nav-item"><a href="admissions.html" class="nav-link">Admissions</a></li>
+          <li class="nav-item active"><a href="placements.html" class="nav-link">Placements</a></li>
+          <li class="nav-item"><a href="faculty.html" class="nav-link">Faculty</a></li>
+          <li class="nav-item"><a href="events.html" class="nav-link">Events</a></li>
+          <li class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header Sub-banner -->
+  <section class="section-padding" style="background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat; padding: 7rem 0 4rem 0; color: white; text-align: center;">
+    <div class="container">
+      <h1 style="font-family: var(--font-serif); font-size: 3rem; margin-bottom: 0.5rem; font-weight:700;">Placement Cell</h1>
+      <p style="color: var(--text-muted); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">Bridging Academics and Global Corporations</p>
+    </div>
+  </section>
+
+  <!-- Key statistics packages -->
+  <section class="section-padding reveal fade-in">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+        
+        <!-- Statistics 1 -->
+        <div class="card package-card">
+          <div style="font-size: 2.2rem; color: var(--primary);"><i class="fa-solid fa-sack-dollar"></i></div>
+          <h3 style="margin-top: 1rem; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary);">Highest Package</h3>
+          <div class="package-value">45 LPA</div>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Offered by a leading multinational tech giant during the recent 2026 recruiting session.</p>
+        </div>
+
+        <!-- Statistics 2 -->
+        <div class="card package-card">
+          <div style="font-size: 2.2rem; color: var(--primary);"><i class="fa-solid fa-wallet"></i></div>
+          <h3 style="margin-top: 1rem; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary);">Average Package</h3>
+          <div class="package-value">7.8 LPA</div>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Consistently climbing over the past four years due to high qualification curriculum standard.</p>
+        </div>
+
+        <!-- Statistics 3 -->
+        <div class="card package-card">
+          <div style="font-size: 2.2rem; color: var(--primary);"><i class="fa-solid fa-chart-line"></i></div>
+          <h3 style="margin-top: 1rem; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-secondary);">Placement Record</h3>
+          <div class="package-value">98%</div>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Of eligible engineering, MBA, and MCA graduates successfully placed in core jobs.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Recruiter Marquee -->
+  <section class="section-padding reveal fade-in" style="background: var(--bg-tertiary);">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Our Top Recruiters</h2>
+        <p class="section-subtitle">Our graduates are hired by some of the most recognized global brands and consulting corporations.</p>
+      </div>
+
+      <div class="marquee-wrapper" style="margin-top: 2rem;">
+        <div class="marquee-track">
+          
+          <div class="marquee-item"><i class="fa-solid fa-building"></i> TCS</div>
+          <div class="marquee-item"><i class="fa-solid fa-building"></i> Infosys</div>
+          <div class="marquee-item"><i class="fa-solid fa-building"></i> Wipro</div>
+          <div class="marquee-item"><i class="fa-solid fa-building"></i> Accenture</div>
+          <div class="marquee-item"><i class="fa-solid fa-building"></i> Cognizant</div>
+          <div class="marquee-item"><i class="fa-solid fa-building"></i> Capgemini</div>
+          
+          <!-- Duplicate items for infinite marquee loop -->
+          <div class="marquee-item"><i class="fa-solid fa-building"></i> TCS</div>
+          <div class="marquee-item"><i class="fa-solid fa-building"></i> Infosys</div>
+          <div class="marquee-item"><i class="fa-solid fa-building"></i> Wipro</div>
+          <div class="marquee-item"><i class="fa-solid fa-building"></i> Accenture</div>
+          <div class="marquee-item"><i class="fa-solid fa-building"></i> Cognizant</div>
+          <div class="marquee-item"><i class="fa-solid fa-building"></i> Capgemini</div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internship opportunities -->
+  <section class="section-padding reveal fade-in">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 3rem; align-items: center;">
+        
+        <div>
+          <span style="color: var(--primary); text-transform: uppercase; font-weight: 700; font-size: 0.9rem; letter-spacing: 1px;">Internship Programs</span>
+          <h2 style="font-family: var(--font-serif); font-size: 2.2rem; margin: 0.5rem 0 1.5rem 0; font-weight: 700; line-height: 1.2;">Pre-Placement Training & Internships</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 1.2rem; font-size: 1.05rem;">We prioritize experiential learning. The placement department works closely with industries to offer students mandatory internships starting from the 6th semester.</p>
+          <ul style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; list-style-type: none;">
+            <li style="margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem;">
+              <i class="fa-solid fa-handshake" style="color: var(--primary);"></i> Paid corporate internships in Amazon, Oracle, and Salesforce.
+            </li>
+            <li style="margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.8rem;">
+              <i class="fa-solid fa-laptop-code" style="color: var(--primary);"></i> Comprehensive placement training covering DSA, Aptitude, and Soft Skills.
+            </li>
+            <li style="display: flex; align-items: center; gap: 0.8rem;">
+              <i class="fa-solid fa-comments" style="color: var(--primary);"></i> Mock interview drills led by technical heads of hiring corporations.
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="card" style="padding: 2.5rem; border: 1px solid var(--border); background: var(--bg-secondary);">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem;">Placement Training Timeline</h3>
+            <div style="display: flex; gap: 1.2rem; margin-bottom: 1.5rem;">
+              <div style="width: 40px; height: 40px; background: rgba(37,99,235,0.1); border-radius: 50%; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">3rd</div>
+              <div>
+                <h4 style="font-weight: 600; font-size: 1.05rem; margin-bottom: 0.2rem;">Core Coding & Aptitude Prep</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Introductory coding drills, programming fundamentals, and numerical analysis classes.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 1.2rem; margin-bottom: 1.5rem;">
+              <div style="width: 40px; height: 40px; background: rgba(37,99,235,0.1); border-radius: 50%; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">4th</div>
+              <div>
+                <h4 style="font-weight: 600; font-size: 1.05rem; margin-bottom: 0.2rem;">Mock Interviews & Hackathons</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Intensive logic building, team hackathons, and corporate communication training.</p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 1.2rem;">
+              <div style="width: 40px; height: 40px; background: rgba(37,99,235,0.1); border-radius: 50%; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">5th</div>
+              <div>
+                <h4 style="font-weight: 600; font-size: 1.05rem; margin-bottom: 0.2rem;">On-Campus Recruitment Drives</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">Hiring drives start with premium recruiters visiting the campus for selections.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Column 1: About -->
+        <div class="footer-about">
+          <div class="logo-wrapper" style="margin-bottom: 1.5rem;">
+            <div class="logo-icon" style="background: var(--primary);"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text">
+              <span class="logo-name">Apex University</span>
+              <span class="logo-motto" style="color: #94a3b8;">Aspire. Achieve. Lead.</span>
+            </div>
+          </div>
+          <p class="footer-about-text">Apex University is a premier educational institution providing world-class infrastructure and multidisciplinary educational offerings. Our goal is to transform students into ethical, skilled, and professional leaders.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About College</a></li>
+            <li><a href="admissions.html">Admissions 2026</a></li>
+            <li><a href="placements.html">Placement Cell</a></li>
+            <li><a href="events.html">Events & Seminars</a></li>
+            <li><a href="gallery.html">Campus Gallery</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Departments -->
+        <div>
+          <h4 class="footer-title">Departments</h4>
+          <ul class="footer-links">
+            <li><a href="departments.html">Computer Science</a></li>
+            <li><a href="departments.html">Information Technology</a></li>
+            <li><a href="departments.html">Artificial Intelligence & DS</a></li>
+            <li><a href="departments.html">Electronics & Comm.</a></li>
+            <li><a href="departments.html">Mechanical Engineering</a></li>
+            <li><a href="departments.html">Civil Engineering</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div>
+          <h4 class="footer-title">Contact Info</h4>
+          <ul class="footer-contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>102 University Road, Tech Park Sector, Bangalore, Karnataka - 560103</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 80 4930 2000<br>+91 80 4930 2001</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>admissions@apexuniv.edu<br>info@apexuniv.edu</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>Mon - Sat: 9:00 AM - 5:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 Apex University. All Rights Reserved. Built under Python-FSD.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" aria-label="Back to Top"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <script src="../script.js"></script>
+</body>
+</html>

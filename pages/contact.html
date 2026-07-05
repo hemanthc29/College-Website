@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us & FAQ | Apex University</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Get in touch with Apex University. View our phone number, address, office hours, and Google Map. Access our FAQ accordion.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Contact Page Columns */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (max-width: 992px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .info-card i {
+      width: 50px;
+      height: 50px;
+      background: rgba(37,99,235,0.1);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .info-card-text h4 {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .info-card-text p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      transition: border-color var(--transition-fast);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    /* Accordion Style */
+    .accordion-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    
+    .accordion-header {
+      padding: 1.2rem 1.5rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: var(--bg-tertiary);
+      transition: background var(--transition-fast);
+    }
+    
+    .accordion-header:hover {
+      background: var(--border);
+    }
+    
+    .accordion-content {
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    
+    .accordion-item.active .accordion-content {
+      padding: 1.5rem;
+      max-height: 500px;
+      border-top: 1px solid var(--border);
+    }
+    
+    .accordion-item.active .accordion-header i {
+      transform: rotate(180deg);
+    }
+    
+    .accordion-header i {
+      transition: transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="dark-mode">
+
+  <!-- Loading Screen -->
+  <div id="preloader">
+    <div class="loader-spinner">
+      <div class="loader-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    </div>
+    <div class="loader-text">APEX UNIVERSITY</div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header>
+    <nav class="navbar" id="main-navbar">
+      <div class="container nav-container">
+        <a href="../index.html" class="logo-wrapper">
+          <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="logo-text">
+            <span class="logo-name">Apex University</span>
+            <span class="logo-motto">Aspire. Achieve. Lead.</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="departments.html" class="nav-link dropdown-trigger">Departments <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-item"><a href="departments.html">Computer Science</a></li>
+              <li class="dropdown-item"><a href="departments.html">Information Technology</a></li>
+              <li class="dropdown-item"><a href="departments.html">Electronics & Comm.</a></li>
+              <li class="dropdown-item"><a href="departments.html">Mechanical & Civil</a></li>
+              <li class="dropdown-item"><a href="departments.html">Management (MBA)</a></li>
+              <li class="dropdown-item"><a href="departments.html">Applications (MCA)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="admissions.html#courses" class="nav-link">Courses</a></li>
+          <li class="nav-item"><a href="admissions.html" class="nav-link">Admissions</a></li>
+          <li class="nav-item"><a href="placements.html" class="nav-link">Placements</a></li>
+          <li class="nav-item"><a href="faculty.html" class="nav-link">Faculty</a></li>
+          <li class="nav-item"><a href="events.html" class="nav-link">Events</a></li>
+          <li class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li class="nav-item active"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header Sub-banner -->
+  <section class="section-padding" style="background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat; padding: 7rem 0 4rem 0; color: white; text-align: center;">
+    <div class="container">
+      <h1 style="font-family: var(--font-serif); font-size: 3rem; margin-bottom: 0.5rem; font-weight:700;">Contact Us</h1>
+      <p style="color: var(--text-muted); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">Reach Out for Admissions and Queries</p>
+    </div>
+  </section>
+
+  <!-- Contact Grid & Form -->
+  <section class="section-padding reveal fade-in">
+    <div class="container">
+      <div class="contact-grid">
+        
+        <!-- Info Column -->
+        <div>
+          <h2 style="font-family: var(--font-serif); font-size: 2rem; font-weight: 700; margin-bottom: 1rem;">Get In Touch</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 2.5rem; font-size: 0.98rem;">Have questions regarding academic courses, fee structures, admissions process or campus hostel facilities? Our desk team is here to assist you.</p>
+
+          <div class="info-card">
+            <i class="fa-solid fa-location-dot"></i>
+            <div class="info-card-text">
+              <h4>Campus Address</h4>
+              <p>102 University Road, Tech Park Sector, Bangalore, Karnataka - 560103</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <i class="fa-solid fa-phone"></i>
+            <div class="info-card-text">
+              <h4>Contact Numbers</h4>
+              <p>+91 80 4930 2000 (Admissions)<br>+91 80 4930 2001 (Office Desk)</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <i class="fa-solid fa-envelope"></i>
+            <div class="info-card-text">
+              <h4>Email Communications</h4>
+              <p>admissions@apexuniv.edu<br>info@apexuniv.edu</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <i class="fa-solid fa-clock"></i>
+            <div class="info-card-text">
+              <h4>Academic Office Hours</h4>
+              <p>Monday - Saturday: 9:00 AM - 5:00 PM<br>Sunday: Closed</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="card" style="padding: 2.5rem;">
+          <h3 style="font-family: var(--font-serif); font-size: 1.6rem; font-weight: 700; margin-bottom: 0.5rem;">Send a Message</h3>
+          <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 2rem;">Draft fields will auto-save in local storage if you close this tab.</p>
+          
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="contact-name">Full Name <span style="color:#ef4444;">*</span></label>
+              <input type="text" id="contact-name" class="form-control" placeholder="Enter Full Name" required>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="contact-email">Email Address <span style="color:#ef4444;">*</span></label>
+                <input type="email" id="contact-email" class="form-control" placeholder="name@email.com" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-phone">Phone Number <span style="color:#ef4444;">*</span></label>
+                <input type="tel" id="contact-phone" class="form-control" placeholder="10-digit number" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-subject">Message Subject <span style="color:#ef4444;">*</span></label>
+              <input type="text" id="contact-subject" class="form-control" placeholder="Inquiry Subject" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message Details <span style="color:#ef4444;">*</span></label>
+              <textarea id="contact-message" class="form-control" rows="5" placeholder="Type your message here..." style="resize: none;" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%; justify-content: center;">Send Inquiry <i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Responsive Google Maps Embed -->
+      <div style="margin-top: 2rem;">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.9248231362705!2d77.59253457591605!3d12.976620314774618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1672c1012c5f%3A0xf6df213f5908310e!2sVisvesvaraya%20Technological%20University!5e0!3m2!1sen!2sin!4v1719574868089!5m2!1sen!2sin" width="100%" height="450" style="border:0; border-radius: var(--radius-md);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="University Location Map"></iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ Accordion section -->
+  <section class="section-padding reveal fade-in" style="background: var(--bg-tertiary);" id="faq-section">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-subtitle">Find quick answers to key inquiries regarding admissions, scholarships, and campus facilities.</p>
+      </div>
+
+      <div style="max-width: 800px; margin: 3rem auto 0 auto;">
+        
+        <!-- Accordion 1 -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>How can I apply online for admissions?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <p>You can fill out the application form directly on our <a href="admissions.html#apply" style="color:var(--primary); font-weight:600;">Admissions page</a>. Once submitted, our team will review the draft and email you the validation steps.</p>
+          </div>
+        </div>
+
+        <!-- Accordion 2 -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>Is hostel accommodation available for students?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <p>Yes, separate, fully Wi-Fi-enabled hostel buildings for male and female students are available on campus. Standard dining rooms, study halls, and gyms are also integrated.</p>
+          </div>
+        </div>
+
+        <!-- Accordion 3 -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>What are the scholarship eligibility rules?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <p>Scholarships are offered on a merit basis (up to 50% tuition waiver for 12th board scores above 95%), sports quotas, and concessions for siblings of active alumni.</p>
+          </div>
+        </div>
+
+        <!-- Accordion 4 -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>What placement opportunities are available?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <p>Our Placement Cell works with top firms like TCS, Infosys, and Accenture. Last cycle saw a 98% placement rate with a highest package offer of 45 LPA.</p>
+          </div>
+        </div>
+
+        <!-- Accordion 5 -->
+        <div class="accordion-item">
+          <div class="accordion-header">
+            <span>What are the admission deadlines for the 2026 session?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="accordion-content">
+            <p>The deadline to submit online applications is July 25, 2026. Academic sessions are scheduled to commence in mid-August 2026.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Column 1: About -->
+        <div class="footer-about">
+          <div class="logo-wrapper" style="margin-bottom: 1.5rem;">
+            <div class="logo-icon" style="background: var(--primary);"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text">
+              <span class="logo-name">Apex University</span>
+              <span class="logo-motto" style="color: #94a3b8;">Aspire. Achieve. Lead.</span>
+            </div>
+          </div>
+          <p class="footer-about-text">Apex University is a premier educational institution providing world-class infrastructure and multidisciplinary educational offerings. Our goal is to transform students into ethical, skilled, and professional leaders.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About College</a></li>
+            <li><a href="admissions.html">Admissions 2026</a></li>
+            <li><a href="placements.html">Placement Cell</a></li>
+            <li><a href="events.html">Events & Seminars</a></li>
+            <li><a href="gallery.html">Campus Gallery</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Departments -->
+        <div>
+          <h4 class="footer-title">Departments</h4>
+          <ul class="footer-links">
+            <li><a href="departments.html">Computer Science</a></li>
+            <li><a href="departments.html">Information Technology</a></li>
+            <li><a href="departments.html">Artificial Intelligence & DS</a></li>
+            <li><a href="departments.html">Electronics & Comm.</a></li>
+            <li><a href="departments.html">Mechanical Engineering</a></li>
+            <li><a href="departments.html">Civil Engineering</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div>
+          <h4 class="footer-title">Contact Info</h4>
+          <ul class="footer-contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>102 University Road, Tech Park Sector, Bangalore, Karnataka - 560103</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 80 4930 2000<br>+91 80 4930 2001</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>admissions@apexuniv.edu<br>info@apexuniv.edu</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>Mon - Sat: 9:00 AM - 5:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 Apex University. All Rights Reserved. Built under Python-FSD.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" aria-label="Back to Top"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <script src="../script.js"></script>
+
+  <!-- Add local accordion toggle functionality to this page specifically -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const accordionHeaders = document.querySelectorAll('.accordion-header');
+      accordionHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+          const item = header.parentElement;
+          const isActive = item.classList.contains('active');
+          
+          // Close other items
+          document.querySelectorAll('.accordion-item').forEach(accItem => {
+            accItem.classList.remove('active');
+            accItem.querySelector('.accordion-content').style.maxHeight = null;
+          });
+
+          if (!isActive) {
+            item.classList.add('active');
+            const content = item.querySelector('.accordion-content');
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

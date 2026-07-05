@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Gallery | Apex University</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Explore Apex University through our gallery. View high-quality images of our laboratories, classrooms, library, sports complex, and events.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Category Filter Tabs */
+    .gallery-filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .gallery-tab {
+      padding: 0.6rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+
+    .gallery-tab.active, .gallery-tab:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* Gallery Grid Layout */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-card {
+      position: relative;
+      height: 240px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .gallery-item-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .gallery-card:hover .gallery-item-img {
+      transform: scale(1.1);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      transition: opacity var(--transition-normal);
+      padding: 1rem;
+    }
+
+    .gallery-card:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay i {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      transform: translateY(10px);
+      transition: transform var(--transition-normal);
+    }
+
+    .gallery-card:hover .gallery-overlay i {
+      transform: translateY(0);
+    }
+
+    .gallery-overlay h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .gallery-overlay span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Lightbox Modal overlay styling */
+    .lightbox-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.95);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      font-size: 2.2rem;
+      color: white;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .lightbox-close:hover {
+      opacity: 1;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 2.5rem;
+      color: white;
+      cursor: pointer;
+      opacity: 0.6;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s;
+      user-select: none;
+    }
+
+    .lightbox-nav:hover {
+      opacity: 1;
+    }
+
+    .lightbox-prev {
+      left: 2rem;
+    }
+
+    .lightbox-next {
+      right: 2rem;
+    }
+
+    .lightbox-content {
+      max-width: 85%;
+      max-height: 80%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-caption {
+      color: white;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="dark-mode">
+
+  <!-- Loading Screen -->
+  <div id="preloader">
+    <div class="loader-spinner">
+      <div class="loader-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    </div>
+    <div class="loader-text">APEX UNIVERSITY</div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header>
+    <nav class="navbar" id="main-navbar">
+      <div class="container nav-container">
+        <a href="../index.html" class="logo-wrapper">
+          <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="logo-text">
+            <span class="logo-name">Apex University</span>
+            <span class="logo-motto">Aspire. Achieve. Lead.</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="departments.html" class="nav-link dropdown-trigger">Departments <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-item"><a href="departments.html">Computer Science</a></li>
+              <li class="dropdown-item"><a href="departments.html">Information Technology</a></li>
+              <li class="dropdown-item"><a href="departments.html">Electronics & Comm.</a></li>
+              <li class="dropdown-item"><a href="departments.html">Mechanical & Civil</a></li>
+              <li class="dropdown-item"><a href="departments.html">Management (MBA)</a></li>
+              <li class="dropdown-item"><a href="departments.html">Applications (MCA)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="admissions.html#courses" class="nav-link">Courses</a></li>
+          <li class="nav-item"><a href="admissions.html" class="nav-link">Admissions</a></li>
+          <li class="nav-item"><a href="placements.html" class="nav-link">Placements</a></li>
+          <li class="nav-item"><a href="faculty.html" class="nav-link">Faculty</a></li>
+          <li class="nav-item"><a href="events.html" class="nav-link">Events</a></li>
+          <li class="nav-item active"><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header Sub-banner -->
+  <section class="section-padding" style="background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat; padding: 7rem 0 4rem 0; color: white; text-align: center;">
+    <div class="container">
+      <h1 style="font-family: var(--font-serif); font-size: 3rem; margin-bottom: 0.5rem; font-weight:700;">Campus Gallery</h1>
+      <p style="color: var(--text-muted); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">Visual Walkthrough of Apex Facilities</p>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section-padding">
+    <div class="container">
+      
+      <!-- Filter Tabs -->
+      <div class="gallery-filter-tabs">
+        <button class="gallery-tab active" data-category="all">All Photos</button>
+        <button class="gallery-tab" data-category="campus">Campus</button>
+        <button class="gallery-tab" data-category="labs">Laboratories</button>
+        <button class="gallery-tab" data-category="library">Library</button>
+        <button class="gallery-tab" data-category="sports">Sports</button>
+        <button class="gallery-tab" data-category="hostel">Hostel</button>
+        <button class="gallery-tab" data-category="events">Events</button>
+      </div>
+
+      <!-- Photo Grid -->
+      <div class="gallery-grid">
+        
+        <!-- Photo 1: Campus -->
+        <div class="gallery-card" data-category="campus">
+          <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=600&q=80" alt="Main Administrative Block" class="gallery-item-img">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <h4>Main Administrative Block</h4>
+            <span>Campus</span>
+          </div>
+        </div>
+
+        <!-- Photo 2: Labs -->
+        <div class="gallery-card" data-category="labs">
+          <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80" alt="Advanced VLSI Hardware Lab" class="gallery-item-img">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <h4>Advanced VLSI Hardware Lab</h4>
+            <span>Laboratories</span>
+          </div>
+        </div>
+
+        <!-- Photo 3: Library -->
+        <div class="gallery-card" data-category="library">
+          <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=600&q=80" alt="Central Library & Reading Hall" class="gallery-item-img">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <h4>Central Library & Reading Hall</h4>
+            <span>Library</span>
+          </div>
+        </div>
+
+        <!-- Photo 4: Sports -->
+        <div class="gallery-card" data-category="sports">
+          <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=80" alt="Indoor Basketball Arena" class="gallery-item-img">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <h4>Indoor Basketball Arena</h4>
+            <span>Sports</span>
+          </div>
+        </div>
+
+        <!-- Photo 5: Hostel -->
+        <div class="gallery-card" data-category="hostel">
+          <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=600&q=80" alt="Student Dormitory Living Lounge" class="gallery-item-img">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <h4>Student Dormitory Lounge</h4>
+            <span>Hostel</span>
+          </div>
+        </div>
+
+        <!-- Photo 6: Events -->
+        <div class="gallery-card" data-category="events">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80" alt="Annual Technical Symposium 2025" class="gallery-item-img">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <h4>Annual Technical Symposium</h4>
+            <span>Events</span>
+          </div>
+        </div>
+
+        <!-- Photo 7: Labs -->
+        <div class="gallery-card" data-category="labs">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="High-Performance Computing Lab" class="gallery-item-img">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <h4>High-Performance Computing Lab</h4>
+            <span>Laboratories</span>
+          </div>
+        </div>
+
+        <!-- Photo 8: Events -->
+        <div class="gallery-card" data-category="events">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" alt="Cultural Fest Dance Competition" class="gallery-item-img">
+          <div class="gallery-overlay">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+            <h4>Cultural Fest Dance Competition</h4>
+            <span>Events</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Column 1: About -->
+        <div class="footer-about">
+          <div class="logo-wrapper" style="margin-bottom: 1.5rem;">
+            <div class="logo-icon" style="background: var(--primary);"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text">
+              <span class="logo-name">Apex University</span>
+              <span class="logo-motto" style="color: #94a3b8;">Aspire. Achieve. Lead.</span>
+            </div>
+          </div>
+          <p class="footer-about-text">Apex University is a premier educational institution providing world-class infrastructure and multidisciplinary educational offerings. Our goal is to transform students into ethical, skilled, and professional leaders.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About College</a></li>
+            <li><a href="admissions.html">Admissions 2026</a></li>
+            <li><a href="placements.html">Placement Cell</a></li>
+            <li><a href="events.html">Events & Seminars</a></li>
+            <li><a href="gallery.html">Campus Gallery</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Departments -->
+        <div>
+          <h4 class="footer-title">Departments</h4>
+          <ul class="footer-links">
+            <li><a href="departments.html">Computer Science</a></li>
+            <li><a href="departments.html">Information Technology</a></li>
+            <li><a href="departments.html">Artificial Intelligence & DS</a></li>
+            <li><a href="departments.html">Electronics & Comm.</a></li>
+            <li><a href="departments.html">Mechanical Engineering</a></li>
+            <li><a href="departments.html">Civil Engineering</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div>
+          <h4 class="footer-title">Contact Info</h4>
+          <ul class="footer-contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>102 University Road, Tech Park Sector, Bangalore, Karnataka - 560103</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 80 4930 2000<br>+91 80 4930 2001</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>admissions@apexuniv.edu<br>info@apexuniv.edu</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>Mon - Sat: 9:00 AM - 5:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 Apex University. All Rights Reserved. Built under Python-FSD.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" aria-label="Back to Top"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <script src="../script.js"></script>
+
+  <!-- Add Category filtering script directly inside the template -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('.gallery-tab');
+      const cards = document.querySelectorAll('.gallery-card');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          // Toggle active tab class
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+
+          const category = tab.getAttribute('data-category');
+
+          cards.forEach(card => {
+            const cardCat = card.getAttribute('data-category');
+            if (category === 'all' || cardCat === category) {
+              card.style.display = 'block';
+              card.style.animation = 'zoomIn 0.3s ease forwards';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

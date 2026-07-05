@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Faculty | Apex University</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Meet our highly qualified and experienced faculty members at Apex University. Search and filter by name or academic department.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Search Bar Layout */
+    .filter-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      margin-bottom: 3rem;
+      box-shadow: var(--card-shadow);
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .filter-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .search-input-wrapper {
+      position: relative;
+    }
+
+    .search-input-wrapper i {
+      position: absolute;
+      top: 50%;
+      left: 1.2rem;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .search-control {
+      width: 100%;
+      padding: 0.8rem 1.2rem 0.8rem 2.8rem;
+      border: 1px solid var(--border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      transition: border-color var(--transition-fast);
+    }
+
+    .search-control:focus {
+      border-color: var(--primary);
+    }
+
+    /* Faculty Grid */
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Faculty Card adjustments */
+    .faculty-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .faculty-img-wrapper {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+      background: var(--bg-tertiary);
+    }
+
+    .faculty-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .faculty-card:hover .faculty-photo {
+      transform: scale(1.05);
+    }
+
+    .faculty-content {
+      padding: 1.8rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .faculty-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .faculty-designation {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+
+    .faculty-details {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border);
+      padding-top: 0.8rem;
+      margin-top: auto;
+    }
+
+    .faculty-details p {
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .faculty-details p:last-child {
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body class="dark-mode">
+
+  <!-- Loading Screen -->
+  <div id="preloader">
+    <div class="loader-spinner">
+      <div class="loader-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    </div>
+    <div class="loader-text">APEX UNIVERSITY</div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header>
+    <nav class="navbar" id="main-navbar">
+      <div class="container nav-container">
+        <a href="../index.html" class="logo-wrapper">
+          <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="logo-text">
+            <span class="logo-name">Apex University</span>
+            <span class="logo-motto">Aspire. Achieve. Lead.</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="departments.html" class="nav-link dropdown-trigger">Departments <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-item"><a href="departments.html">Computer Science</a></li>
+              <li class="dropdown-item"><a href="departments.html">Information Technology</a></li>
+              <li class="dropdown-item"><a href="departments.html">Electronics & Comm.</a></li>
+              <li class="dropdown-item"><a href="departments.html">Mechanical & Civil</a></li>
+              <li class="dropdown-item"><a href="departments.html">Management (MBA)</a></li>
+              <li class="dropdown-item"><a href="departments.html">Applications (MCA)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="admissions.html#courses" class="nav-link">Courses</a></li>
+          <li class="nav-item"><a href="admissions.html" class="nav-link">Admissions</a></li>
+          <li class="nav-item"><a href="placements.html" class="nav-link">Placements</a></li>
+          <li class="nav-item active"><a href="faculty.html" class="nav-link">Faculty</a></li>
+          <li class="nav-item"><a href="events.html" class="nav-link">Events</a></li>
+          <li class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header Sub-banner -->
+  <section class="section-padding" style="background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat; padding: 7rem 0 4rem 0; color: white; text-align: center;">
+    <div class="container">
+      <h1 style="font-family: var(--font-serif); font-size: 3rem; margin-bottom: 0.5rem; font-weight:700;">Faculty Members</h1>
+      <p style="color: var(--text-muted); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">Mentors Dedicated to Academic Development</p>
+    </div>
+  </section>
+
+  <!-- Search and filter -->
+  <section class="section-padding">
+    <div class="container">
+      
+      <!-- Interactive Filter Container -->
+      <div class="filter-section">
+        <div class="search-input-wrapper">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="faculty-search" class="search-control" placeholder="Search faculty by name...">
+        </div>
+        <div>
+          <select id="dept-filter" class="search-control" style="padding-left: 1.2rem;">
+            <option value="">All Departments</option>
+            <option value="cse">Computer Science & Eng.</option>
+            <option value="it">Information Technology</option>
+            <option value="ece">Electronics & Comm.</option>
+            <option value="me">Mechanical Engineering</option>
+            <option value="mba">Management (MBA)</option>
+            <option value="mca">Computer Applications (MCA)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Faculty Cards Grid -->
+      <div class="faculty-grid">
+        
+        <!-- Card 1 -->
+        <article class="card faculty-card reveal fade-in" data-department="cse">
+          <div class="faculty-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=350&q=80" alt="Dr. Sneha Varma" class="faculty-photo">
+          </div>
+          <div class="faculty-content">
+            <h3 class="faculty-name">Dr. Sneha Varma</h3>
+            <span class="faculty-designation">Professor & HOD</span>
+            <div class="faculty-details">
+              <p><span>Qualification:</span> <strong>Ph.D (CSE), M.Tech</strong></p>
+              <p><span>Experience:</span> <strong>16 Years</strong></p>
+              <p><span>Department:</span> <strong>Computer Science</strong></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card faculty-card reveal fade-in" data-department="cse">
+          <div class="faculty-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=350&q=80" alt="Prof. Amit Sharma" class="faculty-photo">
+          </div>
+          <div class="faculty-content">
+            <h3 class="faculty-name">Prof. Amit Sharma</h3>
+            <span class="faculty-designation">Associate Professor</span>
+            <div class="faculty-details">
+              <p><span>Qualification:</span> <strong>M.Tech (Algorithms)</strong></p>
+              <p><span>Experience:</span> <strong>12 Years</strong></p>
+              <p><span>Department:</span> <strong>Computer Science</strong></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card faculty-card reveal fade-in" data-department="it">
+          <div class="faculty-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=350&q=80" alt="Dr. Preeti Nair" class="faculty-photo">
+          </div>
+          <div class="faculty-content">
+            <h3 class="faculty-name">Dr. Preeti Nair</h3>
+            <span class="faculty-designation">Professor & HOD</span>
+            <div class="faculty-details">
+              <p><span>Qualification:</span> <strong>Ph.D (Cybersecurity)</strong></p>
+              <p><span>Experience:</span> <strong>18 Years</strong></p>
+              <p><span>Department:</span> <strong>Information Technology</strong></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card faculty-card reveal fade-in" data-department="ece">
+          <div class="faculty-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=350&q=80" alt="Dr. Vinay K. Ray" class="faculty-photo">
+          </div>
+          <div class="faculty-content">
+            <h3 class="faculty-name">Dr. Vinay K. Ray</h3>
+            <span class="faculty-designation">Professor & HOD</span>
+            <div class="faculty-details">
+              <p><span>Qualification:</span> <strong>Ph.D (VLSI Systems)</strong></p>
+              <p><span>Experience:</span> <strong>15 Years</strong></p>
+              <p><span>Department:</span> <strong>Electronics & Comm.</strong></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card faculty-card reveal fade-in" data-department="me">
+          <div class="faculty-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=350&q=80" alt="Prof. Devendra S. Patil" class="faculty-photo">
+          </div>
+          <div class="faculty-content">
+            <h3 class="faculty-name">Prof. Devendra Patil</h3>
+            <span class="faculty-designation">Professor & HOD</span>
+            <div class="faculty-details">
+              <p><span>Qualification:</span> <strong>M.E (Robotics), Ph.D</strong></p>
+              <p><span>Experience:</span> <strong>20 Years</strong></p>
+              <p><span>Department:</span> <strong>Mechanical Eng.</strong></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card faculty-card reveal fade-in" data-department="mba">
+          <div class="faculty-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=350&q=80" alt="Dr. Kavita Kamath" class="faculty-photo">
+          </div>
+          <div class="faculty-content">
+            <h3 class="faculty-name">Dr. Kavita Kamath</h3>
+            <span class="faculty-designation">Director & Professor</span>
+            <div class="faculty-details">
+              <p><span>Qualification:</span> <strong>MBA, Ph.D (Economics)</strong></p>
+              <p><span>Experience:</span> <strong>14 Years</strong></p>
+              <p><span>Department:</span> <strong>Management (MBA)</strong></p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article class="card faculty-card reveal fade-in" data-department="mca">
+          <div class="faculty-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=350&q=80" alt="Prof. Kavita Rao" class="faculty-photo">
+          </div>
+          <div class="faculty-content">
+            <h3 class="faculty-name">Prof. Kavita Rao</h3>
+            <span class="faculty-designation">Associate Professor & HOD</span>
+            <div class="faculty-details">
+              <p><span>Qualification:</span> <strong>MCA, M.Phil</strong></p>
+              <p><span>Experience:</span> <strong>13 Years</strong></p>
+              <p><span>Department:</span> <strong>Applications (MCA)</strong></p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Column 1: About -->
+        <div class="footer-about">
+          <div class="logo-wrapper" style="margin-bottom: 1.5rem;">
+            <div class="logo-icon" style="background: var(--primary);"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text">
+              <span class="logo-name">Apex University</span>
+              <span class="logo-motto" style="color: #94a3b8;">Aspire. Achieve. Lead.</span>
+            </div>
+          </div>
+          <p class="footer-about-text">Apex University is a premier educational institution providing world-class infrastructure and multidisciplinary educational offerings. Our goal is to transform students into ethical, skilled, and professional leaders.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About College</a></li>
+            <li><a href="admissions.html">Admissions 2026</a></li>
+            <li><a href="placements.html">Placement Cell</a></li>
+            <li><a href="events.html">Events & Seminars</a></li>
+            <li><a href="gallery.html">Campus Gallery</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Departments -->
+        <div>
+          <h4 class="footer-title">Departments</h4>
+          <ul class="footer-links">
+            <li><a href="departments.html">Computer Science</a></li>
+            <li><a href="departments.html">Information Technology</a></li>
+            <li><a href="departments.html">Artificial Intelligence & DS</a></li>
+            <li><a href="departments.html">Electronics & Comm.</a></li>
+            <li><a href="departments.html">Mechanical Engineering</a></li>
+            <li><a href="departments.html">Civil Engineering</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div>
+          <h4 class="footer-title">Contact Info</h4>
+          <ul class="footer-contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>102 University Road, Tech Park Sector, Bangalore, Karnataka - 560103</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 80 4930 2000<br>+91 80 4930 2001</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>admissions@apexuniv.edu<br>info@apexuniv.edu</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>Mon - Sat: 9:00 AM - 5:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 Apex University. All Rights Reserved. Built under Python-FSD.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" aria-label="Back to Top"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <script src="../script.js"></script>
+</body>
+</html>

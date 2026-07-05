@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Departments | Apex University</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Explore academic departments at Apex University. B.Tech in CSE, IT, AI&DS, ECE, EEE, Mechanical, Civil, MBA, and MCA programs.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="dark-mode">
+
+  <!-- Loading Screen -->
+  <div id="preloader">
+    <div class="loader-spinner">
+      <div class="loader-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    </div>
+    <div class="loader-text">APEX UNIVERSITY</div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header>
+    <nav class="navbar" id="main-navbar">
+      <div class="container nav-container">
+        <a href="../index.html" class="logo-wrapper">
+          <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="logo-text">
+            <span class="logo-name">Apex University</span>
+            <span class="logo-motto">Aspire. Achieve. Lead.</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item active has-dropdown">
+            <a href="departments.html" class="nav-link dropdown-trigger">Departments <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-item"><a href="departments.html">Computer Science</a></li>
+              <li class="dropdown-item"><a href="departments.html">Information Technology</a></li>
+              <li class="dropdown-item"><a href="departments.html">Electronics & Comm.</a></li>
+              <li class="dropdown-item"><a href="departments.html">Mechanical & Civil</a></li>
+              <li class="dropdown-item"><a href="departments.html">Management (MBA)</a></li>
+              <li class="dropdown-item"><a href="departments.html">Applications (MCA)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="admissions.html#courses" class="nav-link">Courses</a></li>
+          <li class="nav-item"><a href="admissions.html" class="nav-link">Admissions</a></li>
+          <li class="nav-item"><a href="placements.html" class="nav-link">Placements</a></li>
+          <li class="nav-item"><a href="faculty.html" class="nav-link">Faculty</a></li>
+          <li class="nav-item"><a href="events.html" class="nav-link">Events</a></li>
+          <li class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header Sub-banner -->
+  <section class="section-padding" style="background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat; padding: 7rem 0 4rem 0; color: white; text-align: center;">
+    <div class="container">
+      <h1 style="font-family: var(--font-serif); font-size: 3rem; margin-bottom: 0.5rem; font-weight:700;">Academic Departments</h1>
+      <p style="color: var(--text-muted); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">Excellence in Multidisciplinary Education</p>
+    </div>
+  </section>
+
+  <!-- Department Grid section -->
+  <section class="section-padding">
+    <div class="container">
+      
+      <!-- Last Viewed Department Display Widget (Powered by LocalStorage) -->
+      <div id="last-viewed-dept-display" class="glass-card" style="padding: 1.2rem 1.8rem; margin-bottom: 3rem; border-left: 5px solid var(--primary); display: none; font-size: 1.1rem;">
+        Last Viewed Department: <strong>None</strong>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2.5rem;">
+        
+        <!-- Department 1: CSE -->
+        <article class="card" style="display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="Computer Science" style="width: 100%; height: 200px; object-fit: cover;">
+          <div style="padding: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Computer Science & Engineering</h3>
+            <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; display: block;">HOD: Dr. Rajesh K. Varma</span>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1;">Our CSE program emphasizes fundamental theories, advanced algorithms, and software development, preparing students for careers in top software corporations.</p>
+            <button class="btn btn-secondary dept-card-btn" data-dept-name="Computer Science & Engineering" style="width: fit-content;">Learn More</button>
+          </div>
+        </article>
+
+        <!-- Department 2: IT -->
+        <article class="card" style="display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Information Technology" style="width: 100%; height: 200px; object-fit: cover;">
+          <div style="padding: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Information Technology</h3>
+            <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; display: block;">HOD: Prof. Sarah L. D'Souza</span>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1;">Focused on network administration, web systems, database design, and cloud architectures to support modern enterprise networks and infrastructures.</p>
+            <button class="btn btn-secondary dept-card-btn" data-dept-name="Information Technology" style="width: fit-content;">Learn More</button>
+          </div>
+        </article>
+
+        <!-- Department 3: AI & DS -->
+        <article class="card" style="display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=600&q=80" alt="Artificial Intelligence" style="width: 100%; height: 200px; object-fit: cover;">
+          <div style="padding: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Artificial Intelligence & Data Science</h3>
+            <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; display: block;">HOD: Dr. Amit T. Ray</span>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1;">A forward-looking curriculum covering machine learning algorithms, deep learning models, natural language processing, and massive data sets analysis.</p>
+            <button class="btn btn-secondary dept-card-btn" data-dept-name="Artificial Intelligence & Data Science" style="width: fit-content;">Learn More</button>
+          </div>
+        </article>
+
+        <!-- Department 4: ECE -->
+        <article class="card" style="display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1517059224940-d4af9eec41b7?auto=format&fit=crop&w=600&q=80" alt="Electronics" style="width: 100%; height: 200px; object-fit: cover;">
+          <div style="padding: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Electronics & Communication</h3>
+            <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; display: block;">HOD: Dr. Hema S. Nair</span>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1;">Focuses on microelectronics design, embedded systems logic, digital signal processing, satellite communications, and smart IoT device networks.</p>
+            <button class="btn btn-secondary dept-card-btn" data-dept-name="Electronics & Communication Engineering" style="width: fit-content;">Learn More</button>
+          </div>
+        </article>
+
+        <!-- Department 5: EEE -->
+        <article class="card" style="display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=80" alt="Electrical" style="width: 100%; height: 200px; object-fit: cover;">
+          <div style="padding: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Electrical & Electronics</h3>
+            <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; display: block;">HOD: Dr. Vinay K. Gupta</span>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1;">Covers high-voltage electrical power grids, electrical machinery design, control systems engineering, and integration of sustainable renewable energy systems.</p>
+            <button class="btn btn-secondary dept-card-btn" data-dept-name="Electrical & Electronics Engineering" style="width: fit-content;">Learn More</button>
+          </div>
+        </article>
+
+        <!-- Department 6: Mechanical -->
+        <article class="card" style="display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0bc?auto=format&fit=crop&w=600&q=80" alt="Mechanical" style="width: 100%; height: 200px; object-fit: cover;">
+          <div style="padding: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Mechanical Engineering</h3>
+            <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; display: block;">HOD: Prof. Devendra S. Patil</span>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1;">Acquire knowledge in thermodynamics, fluid dynamics, robotic hardware, machine kinematics, and advanced manufacturing technologies.</p>
+            <button class="btn btn-secondary dept-card-btn" data-dept-name="Mechanical Engineering" style="width: fit-content;">Learn More</button>
+          </div>
+        </article>
+
+        <!-- Department 7: Civil -->
+        <article class="card" style="display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=600&q=80" alt="Civil" style="width: 100%; height: 200px; object-fit: cover;">
+          <div style="padding: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Civil Engineering</h3>
+            <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; display: block;">HOD: Dr. Meera J. Fernandes</span>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1;">Covers structural analytics, environmental safety designs, transportation structures mapping, and sustainable high-tech urban construction planning.</p>
+            <button class="btn btn-secondary dept-card-btn" data-dept-name="Civil Engineering" style="width: fit-content;">Learn More</button>
+          </div>
+        </article>
+
+        <!-- Department 8: MBA -->
+        <article class="card" style="display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="MBA" style="width: 100%; height: 200px; object-fit: cover;">
+          <div style="padding: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Master of Business Administration</h3>
+            <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; display: block;">HOD: Dr. Suresh N. Kamath</span>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1;">Our elite business school offering concentrations in Finance, Human Resources, Marketing, Operations, and Business Analytics.</p>
+            <button class="btn btn-secondary dept-card-btn" data-dept-name="Master of Business Administration" style="width: fit-content;">Learn More</button>
+          </div>
+        </article>
+
+        <!-- Department 9: MCA -->
+        <article class="card" style="display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=600&q=80" alt="MCA" style="width: 100%; height: 200px; object-fit: cover;">
+          <div style="padding: 2rem; flex-grow: 1; display: flex; flex-direction: column;">
+            <h3 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Master of Computer Applications</h3>
+            <span style="font-size: 0.85rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; display: block;">HOD: Prof. Kavita R. Rao</span>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1;">Specialized curriculum in computer programming, mobile application development, system analytics, and cloud databases implementation.</p>
+            <button class="btn btn-secondary dept-card-btn" data-dept-name="Master of Computer Applications" style="width: fit-content;">Learn More</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Column 1: About -->
+        <div class="footer-about">
+          <div class="logo-wrapper" style="margin-bottom: 1.5rem;">
+            <div class="logo-icon" style="background: var(--primary);"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text">
+              <span class="logo-name">Apex University</span>
+              <span class="logo-motto" style="color: #94a3b8;">Aspire. Achieve. Lead.</span>
+            </div>
+          </div>
+          <p class="footer-about-text">Apex University is a premier educational institution providing world-class infrastructure and multidisciplinary educational offerings. Our goal is to transform students into ethical, skilled, and professional leaders.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About College</a></li>
+            <li><a href="admissions.html">Admissions 2026</a></li>
+            <li><a href="placements.html">Placement Cell</a></li>
+            <li><a href="events.html">Events & Seminars</a></li>
+            <li><a href="gallery.html">Campus Gallery</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Departments -->
+        <div>
+          <h4 class="footer-title">Departments</h4>
+          <ul class="footer-links">
+            <li><a href="departments.html">Computer Science</a></li>
+            <li><a href="departments.html">Information Technology</a></li>
+            <li><a href="departments.html">Artificial Intelligence & DS</a></li>
+            <li><a href="departments.html">Electronics & Comm.</a></li>
+            <li><a href="departments.html">Mechanical Engineering</a></li>
+            <li><a href="departments.html">Civil Engineering</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div>
+          <h4 class="footer-title">Contact Info</h4>
+          <ul class="footer-contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>102 University Road, Tech Park Sector, Bangalore, Karnataka - 560103</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 80 4930 2000<br>+91 80 4930 2001</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>admissions@apexuniv.edu<br>info@apexuniv.edu</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>Mon - Sat: 9:00 AM - 5:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 Apex University. All Rights Reserved. Built under Python-FSD.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" aria-label="Back to Top"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <script src="../script.js"></script>
+</body>
+</html>

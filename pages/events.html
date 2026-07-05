@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events & Symposiums | Apex University</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="View upcoming college events, hackathons, sports meets, and technical symposiums at Apex University. Register online today.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Countdown Banner layout */
+    .countdown-banner {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(37, 99, 235, 0.9)), url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+      color: white;
+      padding: 4rem 2rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      margin-bottom: 4rem;
+      border: 1px solid var(--border);
+    }
+
+    .countdown-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .countdown-subtitle {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+    }
+
+    .countdown-timer-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .countdown-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      min-width: 90px;
+      padding: 1.2rem 0.8rem;
+    }
+
+    .countdown-number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .countdown-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 480px) {
+      .countdown-timer-grid {
+        gap: 0.8rem;
+      }
+      .countdown-box {
+        min-width: 70px;
+        padding: 0.8rem 0.4rem;
+      }
+      .countdown-number {
+        font-size: 1.6rem;
+      }
+      .countdown-label {
+        font-size: 0.65rem;
+      }
+    }
+
+    /* Event Card details grid */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .event-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .event-img-wrapper {
+      height: 200px;
+      position: relative;
+    }
+
+    .event-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .event-date-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: var(--primary);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-weight: 700;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      line-height: 1.2;
+    }
+
+    .event-date-badge span {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .event-content {
+      padding: 2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+
+    .event-info {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .event-info span {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .event-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="dark-mode">
+
+  <!-- Loading Screen -->
+  <div id="preloader">
+    <div class="loader-spinner">
+      <div class="loader-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+    </div>
+    <div class="loader-text">APEX UNIVERSITY</div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header>
+    <nav class="navbar" id="main-navbar">
+      <div class="container nav-container">
+        <a href="../index.html" class="logo-wrapper">
+          <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div class="logo-text">
+            <span class="logo-name">Apex University</span>
+            <span class="logo-motto">Aspire. Achieve. Lead.</span>
+          </div>
+        </a>
+        <ul class="nav-links">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+          <li class="nav-item has-dropdown">
+            <a href="departments.html" class="nav-link dropdown-trigger">Departments <i class="fa-solid fa-chevron-down" style="font-size:0.7rem;"></i></a>
+            <ul class="dropdown-menu">
+              <li class="dropdown-item"><a href="departments.html">Computer Science</a></li>
+              <li class="dropdown-item"><a href="departments.html">Information Technology</a></li>
+              <li class="dropdown-item"><a href="departments.html">Electronics & Comm.</a></li>
+              <li class="dropdown-item"><a href="departments.html">Mechanical & Civil</a></li>
+              <li class="dropdown-item"><a href="departments.html">Management (MBA)</a></li>
+              <li class="dropdown-item"><a href="departments.html">Applications (MCA)</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="admissions.html#courses" class="nav-link">Courses</a></li>
+          <li class="nav-item"><a href="admissions.html" class="nav-link">Admissions</a></li>
+          <li class="nav-item"><a href="placements.html" class="nav-link">Placements</a></li>
+          <li class="nav-item"><a href="faculty.html" class="nav-link">Faculty</a></li>
+          <li class="nav-item active"><a href="events.html" class="nav-link">Events</a></li>
+          <li class="nav-item"><a href="gallery.html" class="nav-link">Gallery</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="theme-toggle-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Page Header Sub-banner -->
+  <section class="section-padding" style="background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat; padding: 7rem 0 4rem 0; color: white; text-align: center;">
+    <div class="container">
+      <h1 style="font-family: var(--font-serif); font-size: 3rem; margin-bottom: 0.5rem; font-weight:700;">College Events</h1>
+      <p style="color: var(--text-muted); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;">Vibrant Campus Life and Academic Symposiums</p>
+    </div>
+  </section>
+
+  <!-- Countdown Timer & List Section -->
+  <section class="section-padding">
+    <div class="container">
+      
+      <!-- Event Countdown Banner -->
+      <div class="countdown-banner reveal fade-in">
+        <h2 class="countdown-title">National Tech Hackathon 2026</h2>
+        <p class="countdown-subtitle">Register before the clock runs down. Competitive coding, innovative hardware prototyping, and major cash prizes.</p>
+        
+        <div class="countdown-timer-grid" id="countdown-timer" data-target-date="2026-08-15T09:00:00">
+          <div class="countdown-box">
+            <div class="countdown-number" id="days">00</div>
+            <div class="countdown-label">Days</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-number" id="hours">00</div>
+            <div class="countdown-label">Hrs</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-number" id="minutes">00</div>
+            <div class="countdown-label">Min</div>
+          </div>
+          <div class="countdown-box">
+            <div class="countdown-number" id="seconds">00</div>
+            <div class="countdown-label">Sec</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events Cards Grid -->
+      <div class="events-grid">
+        
+        <!-- Event 1: Hackathon -->
+        <article class="card event-card reveal fade-in">
+          <div class="event-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=600&q=80" alt="Tech Hackathon" class="event-img">
+            <div class="event-date-badge">15 <span>Aug</span></div>
+          </div>
+          <div class="event-content">
+            <h3 class="event-card-title">National Tech Hackathon 2026</h3>
+            <div class="event-info">
+              <span><i class="fa-solid fa-clock"></i> 9:00 AM - 5:00 PM (36 Hrs)</span>
+              <span><i class="fa-solid fa-location-dot"></i> Central Seminar Hall & Labs</span>
+            </div>
+            <p class="event-desc">A national level coding and solution prototyping hackathon. Compete in tracks like AI/ML, Cloud Solutions, Smart City and AgriTech.</p>
+            <button class="btn btn-primary register-btn" data-event-name="National Tech Hackathon 2026" style="margin-top: auto; width: fit-content;">Register Event</button>
+          </div>
+        </article>
+
+        <!-- Event 2: Workshop -->
+        <article class="card event-card reveal fade-in">
+          <div class="event-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=600&q=80" alt="Robotics Workshop" class="event-img">
+            <div class="event-date-badge">22 <span>Aug</span></div>
+          </div>
+          <div class="event-content">
+            <h3 class="event-card-title">ROS Robotics Programming Workshop</h3>
+            <div class="event-info">
+              <span><i class="fa-solid fa-clock"></i> 10:00 AM - 4:00 PM</span>
+              <span><i class="fa-solid fa-location-dot"></i> Mechanical CAD/CAM Lab</span>
+            </div>
+            <p class="event-desc">Hands-on training session on Robot Operating System (ROS). Build simulations, control microcontrollers and program robotic arms.</p>
+            <button class="btn btn-primary register-btn" data-event-name="ROS Robotics Programming Workshop" style="margin-top: auto; width: fit-content;">Register Event</button>
+          </div>
+        </article>
+
+        <!-- Event 3: Seminar -->
+        <article class="card event-card reveal fade-in">
+          <div class="event-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=600&q=80" alt="Seminar" class="event-img">
+            <div class="event-date-badge">05 <span>Sep</span></div>
+          </div>
+          <div class="event-content">
+            <h3 class="event-card-title">Generative AI In Modern Enterprises</h3>
+            <div class="event-info">
+              <span><i class="fa-solid fa-clock"></i> 11:00 AM - 1:00 PM</span>
+              <span><i class="fa-solid fa-location-dot"></i> CSE Department Auditorium</span>
+            </div>
+            <p class="event-desc">Guest lecture by principal scientist from Microsoft Research outlining how LLMs are transforming business process automations.</p>
+            <button class="btn btn-primary register-btn" data-event-name="Generative AI Seminar" style="margin-top: auto; width: fit-content;">Register Event</button>
+          </div>
+        </article>
+
+        <!-- Event 4: Cultural Fest -->
+        <article class="card event-card reveal fade-in">
+          <div class="event-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80" alt="Cultural Fest" class="event-img">
+            <div class="event-date-badge">12 <span>Sep</span></div>
+          </div>
+          <div class="event-content">
+            <h3 class="event-card-title">Apex Pulse: Annual Cultural Fest</h3>
+            <div class="event-info">
+              <span><i class="fa-solid fa-clock"></i> 3:00 PM - 10:00 PM</span>
+              <span><i class="fa-solid fa-location-dot"></i> Main Campus Amphitheater</span>
+            </div>
+            <p class="event-desc">A celebration of art, music, drama, dance, and fashion. Featuring celebrity musical performances and intra-college group contests.</p>
+            <button class="btn btn-primary register-btn" data-event-name="Apex Pulse Cultural Fest" style="margin-top: auto; width: fit-content;">Register Event</button>
+          </div>
+        </article>
+
+        <!-- Event 5: Sports Meet -->
+        <article class="card event-card reveal fade-in">
+          <div class="event-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=600&q=80" alt="Sports Meet" class="event-img">
+            <div class="event-date-badge">19 <span>Sep</span></div>
+          </div>
+          <div class="event-content">
+            <h3 class="event-card-title">Apex Arena: Intra-College Sports Meet</h3>
+            <div class="event-info">
+              <span><i class="fa-solid fa-clock"></i> 8:00 AM - 6:00 PM</span>
+              <span><i class="fa-solid fa-location-dot"></i> Sports Complex & Grounds</span>
+            </div>
+            <p class="event-desc">Unleash your athleticism in track events, football, basketball, badminton, cricket, and chess tournaments.</p>
+            <button class="btn btn-primary register-btn" data-event-name="Apex Arena Sports Meet" style="margin-top: auto; width: fit-content;">Register Event</button>
+          </div>
+        </article>
+
+        <!-- Event 6: Technical Symposium -->
+        <article class="card event-card reveal fade-in">
+          <div class="event-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=80" alt="Symposium" class="event-img">
+            <div class="event-date-badge">26 <span>Sep</span></div>
+          </div>
+          <div class="event-content">
+            <h3 class="event-card-title">National Technical Symposium 2026</h3>
+            <div class="event-info">
+              <span><i class="fa-solid fa-clock"></i> 9:00 AM - 5:00 PM</span>
+              <span><i class="fa-solid fa-location-dot"></i> University Auditorium</span>
+            </div>
+            <p class="event-desc">Student presentation of research papers, projects exhibits, technical quiz championships, and robotic race challenges.</p>
+            <button class="btn btn-primary register-btn" data-event-name="National Technical Symposium 2026" style="margin-top: auto; width: fit-content;">Register Event</button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Column 1: About -->
+        <div class="footer-about">
+          <div class="logo-wrapper" style="margin-bottom: 1.5rem;">
+            <div class="logo-icon" style="background: var(--primary);"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="logo-text">
+              <span class="logo-name">Apex University</span>
+              <span class="logo-motto" style="color: #94a3b8;">Aspire. Achieve. Lead.</span>
+            </div>
+          </div>
+          <p class="footer-about-text">Apex University is a premier educational institution providing world-class infrastructure and multidisciplinary educational offerings. Our goal is to transform students into ethical, skilled, and professional leaders.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About College</a></li>
+            <li><a href="admissions.html">Admissions 2026</a></li>
+            <li><a href="placements.html">Placement Cell</a></li>
+            <li><a href="events.html">Events & Seminars</a></li>
+            <li><a href="gallery.html">Campus Gallery</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Departments -->
+        <div>
+          <h4 class="footer-title">Departments</h4>
+          <ul class="footer-links">
+            <li><a href="departments.html">Computer Science</a></li>
+            <li><a href="departments.html">Information Technology</a></li>
+            <li><a href="departments.html">Artificial Intelligence & DS</a></li>
+            <li><a href="departments.html">Electronics & Comm.</a></li>
+            <li><a href="departments.html">Mechanical Engineering</a></li>
+            <li><a href="departments.html">Civil Engineering</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div>
+          <h4 class="footer-title">Contact Info</h4>
+          <ul class="footer-contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>102 University Road, Tech Park Sector, Bangalore, Karnataka - 560103</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>+91 80 4930 2000<br>+91 80 4930 2001</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>admissions@apexuniv.edu<br>info@apexuniv.edu</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>Mon - Sat: 9:00 AM - 5:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 Apex University. All Rights Reserved. Built under Python-FSD.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" aria-label="Back to Top"><i class="fa-solid fa-chevron-up"></i></button>
+
+  <script src="../script.js"></script>
+  
+  <!-- Add dynamic register click handler targeting global toast notifications -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const regBtns = document.querySelectorAll('.register-btn');
+      regBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const name = btn.getAttribute('data-event-name');
+          if (typeof showToast === 'function') {
+            showToast(`✔ Registered for ${name} Successfully!`, 'success');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
